@@ -90,6 +90,7 @@ export type Project = {
   href: string;
   repo?: string;
   store?: string;
+  video?: string;
 };
 
 export const projects: Project[] = [
@@ -123,6 +124,23 @@ export const projects: Project[] = [
     tags: ["FastAPI", "Next.js", "Claude API", "Gemini API", "LLM-as-Judge", "Docker"],
     href: "https://agentic-ai-evaluation-web.vercel.app/",
     repo: "https://github.com/eshakar/agentic-ai-evaluation",
+  },
+  {
+    title: "Supplier Chaser (Scaler × Wispr Flow Hackathon)",
+    tagline:
+      "Voice-first assistant for small Indian manufacturers: one spoken request and it phones each supplier in their own language, logs dispatch dates and delays, sends WhatsApp confirmations and reads back a summary. Led the team, built with Himanshu Maurya.",
+    tags: ["Next.js", "Claude API", "Gemini API", "Twilio", "Drizzle ORM", "Docker"],
+    href: "https://supplier-chaser-production.up.railway.app/",
+    repo: "https://github.com/eshakar/supplier-chaser",
+    video: "https://youtu.be/7Q1gH7WZqeY",
+  },
+  {
+    title: "CodeMentor AI",
+    tagline:
+      "AI interview-prep coach for DSA and system design: pick the right algorithm, write optimized code, visualize how it runs, and practise explaining it out loud.",
+    tags: ["Next.js", "AI", "DSA", "System Design", "Vercel"],
+    href: "https://codementor-ai-lilac.vercel.app/dashboard",
+    repo: "https://github.com/eshakar/codementor-ai",
   },
   {
     title: "AI Resume Analyzer & Interview Prep",

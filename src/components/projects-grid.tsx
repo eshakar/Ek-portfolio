@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ShoppingBag } from "lucide-react";
 import { projects } from "@/data/resume";
 import { BurstBadge } from "@/components/burst-badge";
-import { GithubIcon } from "@/components/social-icons";
+import { GithubIcon, YoutubeIcon } from "@/components/social-icons";
 import { ComicCloud, cloudMessages } from "@/components/comic-cloud";
 import { RunningLottie } from "@/components/running-lottie";
 
@@ -131,29 +131,26 @@ export function ProjectsGrid() {
 
               {/* The card itself is a link, so extra links sit under it
                   rather than nested inside. */}
-              {(project.store || project.repo) && (
+              {(project.store || project.repo || project.video) && (
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                  {project.store && (
-                    <a
-                      href={project.store}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wide text-ink-muted uppercase transition-colors hover:text-accent-500"
-                    >
-                      <ShoppingBag size={16} />
-                      Visit store
-                    </a>
-                  )}
-                  {project.repo && (
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wide text-ink-muted uppercase transition-colors hover:text-accent-500"
-                    >
-                      <GithubIcon className="h-4 w-4" />
-                      View code
-                    </a>
+                  {[
+                    { href: project.store, icon: <ShoppingBag size={16} />, label: "Visit store" },
+                    { href: project.repo, icon: <GithubIcon className="h-4 w-4" />, label: "View code" },
+                    { href: project.video, icon: <YoutubeIcon className="h-4 w-4" />, label: "Watch demo" },
+                  ].map(
+                    (link) =>
+                      link.href && (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wide text-ink-muted uppercase transition-colors hover:text-accent-500"
+                        >
+                          {link.icon}
+                          {link.label}
+                        </a>
+                      ),
                   )}
                 </div>
               )}
