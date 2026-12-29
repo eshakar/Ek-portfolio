@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, Award, Camera, ShoppingBag, Trophy } from "lucide-react";
 import { projects } from "@/data/resume";
 import { BurstBadge } from "@/components/burst-badge";
 import { GithubIcon, YoutubeIcon } from "@/components/social-icons";
@@ -131,12 +131,15 @@ export function ProjectsGrid() {
 
               {/* The card itself is a link, so extra links sit under it
                   rather than nested inside. */}
-              {(project.store || project.repo || project.video) && (
+              {(project.store || project.repo || project.video || project.event) && (
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                   {[
                     { href: project.store, icon: <ShoppingBag size={16} />, label: "Visit store" },
                     { href: project.repo, icon: <GithubIcon className="h-4 w-4" />, label: "View code" },
                     { href: project.video, icon: <YoutubeIcon className="h-4 w-4" />, label: "Watch demo" },
+                    { href: project.event, icon: <Trophy size={16} />, label: "Hackathon" },
+                    { href: project.certificate, icon: <Award size={16} />, label: "Certificate" },
+                    { href: project.photo, icon: <Camera size={16} />, label: "Finale photo" },
                   ].map(
                     (link) =>
                       link.href && (

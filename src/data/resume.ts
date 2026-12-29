@@ -91,6 +91,9 @@ export type Project = {
   repo?: string;
   store?: string;
   video?: string;
+  event?: string;
+  certificate?: string;
+  photo?: string;
 };
 
 export const projects: Project[] = [
@@ -126,13 +129,16 @@ export const projects: Project[] = [
     repo: "https://github.com/eshakar/agentic-ai-evaluation",
   },
   {
-    title: "Supplier Chaser (Scaler × Wispr Flow Hackathon)",
+    title: "Supplier Chaser — Top 500 Finalist, Scaler × Wispr Flow Hackathon",
     tagline:
-      "Voice-first assistant for small Indian manufacturers: one spoken request and it phones each supplier in their own language, logs dispatch dates and delays, sends WhatsApp confirmations and reads back a summary. Led the team, built with Himanshu Maurya.",
+      "Top 500 finalist at the India Runs on Voice Grand Finale (Dec 2026): out of 10 lakh+ registrations, our team cleared round 1 (top 30k) and round 2 to reach the final 500. Voice-first assistant for small Indian manufacturers: one spoken request and it phones each supplier in their own language, logs dispatch dates and delays, sends WhatsApp confirmations and reads back a summary. Led the team, built with Himanshu Maurya.",
     tags: ["Next.js", "Claude API", "Gemini API", "Twilio", "Drizzle ORM", "Docker"],
     href: "https://supplier-chaser-production.up.railway.app/",
     repo: "https://github.com/eshakar/supplier-chaser",
     video: "https://youtu.be/7Q1gH7WZqeY",
+    event: "https://hackos.scaler.com/wispr/",
+    certificate: "/images/hackathon-certificate.png",
+    photo: "/images/hackathon-finalist.jpeg",
   },
   {
     title: "CodeMentor AI",
@@ -276,6 +282,7 @@ export const experience: ExperienceEntry[] = [
 ];
 
 export const achievements = [
+  "Top 500 finalist (from 10 lakh+ registrations), Scaler × Wispr Flow India Runs on Voice hackathon, Dec 2026.",
   "5-star HackerRank rating in algorithms & data structures — top percentile.",
 ];
 
